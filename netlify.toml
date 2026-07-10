@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist/customer-lead-crm-ui"
+
+# SPA fallback: serve index.html for all routes so Angular Router works on refresh/direct links
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
