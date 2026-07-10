@@ -1,0 +1,149 @@
+<h2 mat-dialog-title>
+  {{ isEditMode ? 'Edit Lead' : 'Add New Lead' }}
+</h2>
+<mat-dialog-content>
+  <form [formGroup]="leadForm" class="lead-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Full Name</mat-label>
+      <mat-icon matPrefix>badge</mat-icon>
+      <input matInput formControlName="customerName" placeholder="">
+      <mat-error *ngIf="getErrorMessage('customerName')">
+        {{ getErrorMessage('customerName') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <mat-icon matPrefix>email</mat-icon>
+      <input matInput type="email" formControlName="email" placeholder="">
+      <mat-error *ngIf="getErrorMessage('email')">
+        {{ getErrorMessage('email') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Mobile Number</mat-label>
+      <mat-icon matPrefix>phone</mat-icon>
+      <input matInput formControlName="mobile" placeholder="">
+      <mat-error *ngIf="getErrorMessage('mobile')">
+        {{ getErrorMessage('mobile') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Alternate Mobile</mat-label>
+      <mat-icon matPrefix>phone_android</mat-icon>
+      <input matInput formControlName="alternateMobile" placeholder="">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Lead Type</mat-label>
+      <mat-icon matPrefix>category</mat-icon>
+      <mat-select formControlName="leadTypeId">
+        <mat-option *ngFor="let type of leadTypes" [value]="type.id">
+          {{ type.name }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="getErrorMessage('leadTypeId')">
+        {{ getErrorMessage('leadTypeId') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>City</mat-label>
+      <mat-icon matPrefix>location_city</mat-icon>
+      <input matInput formControlName="city" placeholder="">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Address</mat-label>
+      <mat-icon matPrefix>home</mat-icon>
+      <input matInput formControlName="address" placeholder="">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Lead Source</mat-label>
+      <mat-icon matPrefix>source</mat-icon>
+      <mat-select formControlName="leadSource">
+        <mat-option value="Website">Website</mat-option>
+        <mat-option value="Referral">Referral</mat-option>
+        <mat-option value="Social Media">Social Media</mat-option>
+        <mat-option value="Cold Call">Cold Call</mat-option>
+        <mat-option value="Event">Event</mat-option>
+        <mat-option value="Other">Other</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Assigned Executive</mat-label>
+      <mat-icon matPrefix>person_outline</mat-icon>
+      <input matInput formControlName="assignedExecutive" placeholder="">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Status</mat-label>
+      <mat-icon matPrefix>check_circle</mat-icon>
+      <mat-select formControlName="status">
+        <mat-option value="NEW">New</mat-option>
+        <mat-option value="CONTACTED">Contacted</mat-option>
+        <mat-option value="INTERESTED">Interested</mat-option>
+        <mat-option value="FOLLOW_UP">Follow Up</mat-option>
+        <mat-option value="NEGOTIATION">Negotiation</mat-option>
+        <mat-option value="VISIT_SCHEDULED">Visit Scheduled</mat-option>
+        <mat-option value="CLOSED_WON">Closed Won</mat-option>
+        <mat-option value="CLOSED_LOST">Closed Lost</mat-option>
+      </mat-select>
+      <mat-error *ngIf="getErrorMessage('status')">
+        {{ getErrorMessage('status') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Priority</mat-label>
+      <mat-icon matPrefix>flag</mat-icon>
+      <mat-select formControlName="priority">
+        <mat-option value="HOT">Hot</mat-option>
+        <mat-option value="WARM">Warm</mat-option>
+        <mat-option value="COLD">Cold</mat-option>
+      </mat-select>
+      <mat-error *ngIf="getErrorMessage('priority')">
+        {{ getErrorMessage('priority') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Requirement</mat-label>
+      <mat-icon matPrefix>description</mat-icon>
+      <textarea matInput formControlName="requirement" placeholder="" rows="3"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Visit Date</mat-label>
+      <mat-icon matPrefix>event</mat-icon>
+      <input matInput formControlName="visitDate" placeholder="" [matDatepicker]="picker">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Next Follow-up Date</mat-label>
+      <mat-icon matPrefix>update</mat-icon>
+      <input matInput formControlName="nextFollowUpDate" placeholder="" [matDatepicker]="picker2">
+      <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+      <mat-datepicker #picker2></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Discussion Details</mat-label>
+      <mat-icon matPrefix>chat</mat-icon>
+      <textarea matInput formControlName="discussionDetails" placeholder="" rows="4"></textarea>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="leadForm.invalid" class="submit-btn">
+    <mat-icon>{{ isEditMode ? 'update' : 'check' }}</mat-icon>
+    {{ isEditMode ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>

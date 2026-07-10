@@ -1,0 +1,19 @@
+<mat-card class="dashboard-card" [style.background]="color">
+  <mat-card-content>
+    <div class="card-content">
+      <div class="icon-section">
+        <mat-icon>{{ icon }}</mat-icon>
+      </div>
+      <div class="value-section">
+        <h3 class="card-title">{{ title }}</h3>
+        <p class="card-value">{{ value }}</p>
+        <div class="trend" *ngIf="trend && trendValue !== undefined">
+          <span [class.positive]="trendValue > 0" [class.negative]="trendValue < 0">
+            {{ trendValue > 0 ? '↑' : '↓' }} {{ getTrendValue() }}%
+          </span>
+          <span>{{ trend }}</span>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

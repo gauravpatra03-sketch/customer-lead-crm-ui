@@ -1,0 +1,42 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-section">
+      <div class="logo-icon">
+        <mat-icon>business_center</mat-icon>
+      </div>
+      <span class="sidebar-title">CRM Pro</span>
+    </div>
+  </div>
+
+  <mat-nav-list class="sidebar-nav">
+    <a mat-list-item 
+       *ngFor="let item of menuItems" 
+       (click)="navigate(item.route)" 
+       class="menu-item"
+       [class.active]="isActiveRoute(item.route)"
+       [matTooltip]="item.label"
+       matTooltipPosition="right">
+      <div class="menu-item-inner">
+        <div class="icon-container">
+          <mat-icon>{{ item.icon }}</mat-icon>
+        </div>
+        <span class="menu-label">{{ item.label }}</span>
+      </div>
+    </a>
+  </mat-nav-list>
+
+  <div class="sidebar-footer">
+    <div class="user-profile">
+      <div class="user-avatar">
+        <mat-icon>person</mat-icon>
+      </div>
+      <div class="user-info">
+        <span class="user-name">{{ currentUser.username }}</span>
+        <span class="user-role">{{ currentUser.role }}</span>
+      </div>
+      <button mat-icon-button class="logout-btn" (click)="logout()" matTooltip="Logout" matTooltipPosition="right">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
+  </div>
+</aside>

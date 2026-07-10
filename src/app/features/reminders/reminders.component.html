@@ -1,0 +1,90 @@
+<div class="reminders-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Reminders</h1>
+      <p class="page-subtitle">Track your follow-ups and reminders</p>
+    </div>
+  </div>
+
+  <!-- Reminders Grid -->
+  <div class="reminders-grid">
+    <mat-card class="reminder-card overdue">
+      <mat-card-header>
+        <mat-card-title class="reminder-card-title">
+          <mat-icon class="card-icon">warning</mat-icon>
+          Overdue
+        </mat-card-title>
+        <mat-card-subtitle>{{ overdueReminders.length }} items</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="reminder-list" *ngIf="overdueReminders.length > 0">
+          <div class="reminder-item" *ngFor="let reminder of overdueReminders">
+            <div class="reminder-info">
+              <div class="reminder-title">{{ reminder.title }}</div>
+              <div class="reminder-lead">{{ reminder.leadName }}</div>
+              <div class="reminder-time">
+                <span *ngIf="reminder.date">{{ reminder.date | date:'mediumDate' }}</span>
+                <span *ngIf="!reminder.date">No date set</span>
+              </div>
+            </div>
+            <button mat-icon-button class="complete-btn" (click)="markAsComplete(reminder)">
+              <mat-icon>check_circle</mat-icon>
+            </button>
+          </div>
+        </div>
+        <p *ngIf="overdueReminders.length === 0" class="empty-state">No overdue reminders</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="reminder-card today">
+      <mat-card-header>
+        <mat-card-title class="reminder-card-title">
+          <mat-icon class="card-icon">today</mat-icon>
+          Today
+        </mat-card-title>
+        <mat-card-subtitle>{{ todayReminders.length }} items</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="reminder-list" *ngIf="todayReminders.length > 0">
+          <div class="reminder-item" *ngFor="let reminder of todayReminders">
+            <div class="reminder-info">
+              <div class="reminder-title">{{ reminder.title }}</div>
+              <div class="reminder-lead">{{ reminder.leadName }}</div>
+              <div class="reminder-time">Today</div>
+            </div>
+            <button mat-icon-button class="complete-btn" (click)="markAsComplete(reminder)">
+              <mat-icon>check_circle</mat-icon>
+            </button>
+          </div>
+        </div>
+        <p *ngIf="todayReminders.length === 0" class="empty-state">No reminders for today</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="reminder-card upcoming">
+      <mat-card-header>
+        <mat-card-title class="reminder-card-title">
+          <mat-icon class="card-icon">event</mat-icon>
+          Upcoming
+        </mat-card-title>
+        <mat-card-subtitle>{{ upcomingReminders.length }} items</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="reminder-list" *ngIf="upcomingReminders.length > 0">
+          <div class="reminder-item" *ngFor="let reminder of upcomingReminders">
+            <div class="reminder-info">
+              <div class="reminder-title">{{ reminder.title }}</div>
+              <div class="reminder-lead">{{ reminder.leadName }}</div>
+              <div class="reminder-time">
+                <span *ngIf="reminder.date">{{ reminder.date | date:'mediumDate' }}</span>
+                <span *ngIf="!reminder.date">No date set</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p *ngIf="upcomingReminders.length === 0" class="empty-state">No upcoming reminders</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

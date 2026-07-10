@@ -1,0 +1,151 @@
+<mat-toolbar class="toolbar">
+  <div class="toolbar-content">
+    <div class="toolbar-center">
+      <div class="search-wrapper">
+        <mat-icon class="search-icon">search</mat-icon>
+        <input 
+          type="text" 
+          placeholder="Search leads, customers, notes..." 
+          class="search-input"
+          (input)="onSearch($event)">
+      </div>
+    </div>
+    
+    <div class="toolbar-right">
+      <!-- Notification Center -->
+      <div class="notification-wrapper" [matMenuTriggerFor]="notificationMenu">
+        <button mat-icon-button class="icon-btn notification-btn" matTooltip="Notifications">
+          <mat-icon>notifications</mat-icon>
+          <span class="notification-badge" *ngIf="unreadNotificationCount > 0">
+            {{ unreadNotificationCount > 99 ? '99+' : unreadNotificationCount }}
+          </span>
+        </button>
+      </div>
+
+      <mat-menu #notificationMenu="matMenu" class="notification-dropdown">
+        <div class="notification-header">
+          <h3>Notifications</h3>
+          <button mat-button class="mark-all-read" (click)="markAllNotificationsAsRead()" *ngIf="unreadNotificationCount > 0">
+            Mark all as read
+          </button>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="notification-list">
+          <div class="notification-item" 
+               *ngFor="let notification of notifications.slice(0, 5)" 
+               [class.unread]="!notification.read"
+               (click)="markNotificationAsRead(notification.id)">
+            <div class="notification-icon" [ngClass]="notification.type">
+              <mat-icon>{{ getNotificationIcon(notification.type) }}</mat-icon>
+            </div>
+            <div class="notification-content">
+              <p class="notification-title">{{ notification.title }}</p>
+              <p class="notification-message">{{ notification.message }}</p>
+              <span class="notification-time">{{ getTimeAgo(notification.timestamp) }}</span>
+            </div>
+            <div class="unread-indicator" *ngIf="!notification.read"></div>
+          </div>
+          <div class="no-notifications" *ngIf="notifications.length === 0">
+            <mat-icon>notifications_off</mat-icon>
+            <p>No notifications yet</p>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
+        <button mat-menu-item class="view-all-btn" routerLink="/notifications">
+          <mat-icon>list</mat-icon>
+          <span>View All Notifications</span>
+        </button>
+      </mat-menu>
+      
+      <!-- Theme Toggle -->
+      <button mat-icon-button class="icon-btn" (click)="toggleDarkMode()" matTooltip="Toggle Theme">
+        <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+      
+      <!-- User Profile -->
+      <div class="user-menu" [matMenuTriggerFor]="userMenu">
+        <div class="user-avatar">
+          <img *ngIf="userProfile.avatar" [src]="userProfile.avatar" alt="Avatar">
+          <mat-icon *ngIf="!userProfile.avatar">person</mat-icon>
+        </div>
+        <mat-icon class="dropdown-arrow">expand_more</mat-icon>
+      </div>
+      
+      <mat-menu #userMenu="matMenu" class="user-dropdown">
+        <div class="profile-header">
+          <div class="profile-avatar-large">
+            <img *ngIf="userProfile.avatar" [src]="userProfile.avatar" alt="Avatar">
+            <mat-icon *ngIf="!userProfile.avatar">person</mat-icon>
+          </div>
+          <div class="profile-info">
+            <p class="profile-name">{{ userProfile.name || getCurrentUser() }}</p>
+            <p class="profile-role">{{ userProfile.role || getCurrentRole() }}</p>
+            <p class="profile-email">{{ userProfile.email || 'user@example.com' }}</p>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="openProfileDialog()">
+          <mat-icon>person</mat-icon>
+          <span>Edit Profile</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</mat-toolbar>
+
+<!-- Profile Edit Dialog -->
+<div class="profile-overlay" *ngIf="showProfileDialog" (click)="closeProfileDialog()">
+  <div class="profile-dialog" (click)="$event.stopPropagation()">
+    <div class="profile-dialog-header">
+      <h2 class="profile-dialog-title">Edit Profile</h2>
+      <button mat-icon-button class="close-btn" (click)="closeProfileDialog()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    
+    <div class="profile-dialog-body">
+      <div class="avatar-upload">
+        <div class="avatar-preview">
+          <img *ngIf="userProfile.avatar" [src]="userProfile.avatar" alt="Avatar">
+          <mat-icon *ngIf="!userProfile.avatar">person</mat-icon>
+        </div>
+        <button mat-raised-button color="primary" class="upload-btn" (click)="triggerFileInput()">
+          <mat-icon>upload</mat-icon>
+          Upload Avatar
+        </button>
+        <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)" style="display: none;">
+      </div>
+
+      <mat-form-field appearance="outline" class="profile-field">
+        <mat-label>Full Name</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput [(ngModel)]="userProfile.name" placeholder="Enter your name">
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="profile-field">
+        <mat-label>Email</mat-label>
+        <mat-icon matPrefix>email</mat-icon>
+        <input matInput [(ngModel)]="userProfile.email" placeholder="Enter your email">
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="profile-field">
+        <mat-label>Role</mat-label>
+        <mat-icon matPrefix>badge</mat-icon>
+        <input matInput [(ngModel)]="userProfile.role" placeholder="Enter your role">
+      </mat-form-field>
+    </div>
+
+    <div class="profile-dialog-actions">
+      <button mat-button class="cancel-btn" (click)="closeProfileDialog()">Cancel</button>
+      <button mat-raised-button color="primary" class="save-btn" (click)="saveProfile()">
+        <mat-icon>check</mat-icon>
+        Save Changes
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,134 @@
+<div class="data-table-container">
+  <div class="table-header">
+    <div class="table-title-section">
+      <h3 class="table-title">{{ title || 'Data Table' }}</h3>
+    </div>
+      <div class="table-actions">
+        <ng-content select="[dataTableActions]"></ng-content>
+        <app-search-bar (search)="onSearch($event)" (filterToggle)="onFilterToggle()"></app-search-bar>
+      </div>
+  </div>
+
+  <!-- Filter Panel -->
+  <div class="filter-panel" *ngIf="filtersVisible && filterFields.length > 0">
+    <div class="filter-fields">
+      <div class="filter-field" *ngFor="let field of filterFields">
+        <label class="filter-label" [attr.for]="field.key">{{ field.label }}</label>
+        <input *ngIf="field.type === 'text'"
+               #filterInput
+               class="filter-input"
+               type="text"
+               [id]="field.key"
+               [attr.data-filter]="field.key"
+               [placeholder]="'Search ' + field.label"
+               (input)="onFilterChange(field.key, filterInput.value)">
+        <select *ngIf="field.type === 'select'"
+                #filterSelect
+                class="filter-select"
+                [id]="field.key"
+                [title]="field.label"
+                [attr.data-filter]="field.key"
+                (change)="onFilterChange(field.key, filterSelect.value)">
+          <option value="">All</option>
+          <option *ngFor="let opt of field.options" [value]="opt.value">{{ opt.label }}</option>
+        </select>
+      </div>
+    </div>
+    <button mat-stroked-button class="clear-filters-btn" (click)="clearFilters()">
+      <mat-icon>clear_all</mat-icon>
+      Clear Filters
+    </button>
+  </div>
+
+  <div class="table-wrapper">
+    <table mat-table [dataSource]="dataSource" matSort class="premium-table">
+      <!-- Dynamic Columns (excluding actions) -->
+      <ng-container *ngFor="let column of dataColumns" [matColumnDef]="column">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header-cell">
+          {{ columnHeaders[column] || column }}
+        </th>
+        <td mat-cell *matCellDef="let row" class="table-body-cell">
+          <ng-container [ngSwitch]="column">
+            <!-- Date columns - format with date pipe -->
+            <ng-container *ngSwitchCase="'createdDate'">
+              {{ row[column] | date:'mediumDate' }}
+            </ng-container>
+            <ng-container *ngSwitchCase="'nextFollowUpDate'">
+              {{ row[column] | date:'mediumDate' }}
+            </ng-container>
+            <ng-container *ngSwitchCase="'visitDate'">
+              {{ row[column] | date:'mediumDate' }}
+            </ng-container>
+            
+            <!-- Status column - show as badge -->
+            <ng-container *ngSwitchCase="'status'">
+              <span class="status-chip" [ngClass]="getStatusCssClass(row[column])">
+                {{ row[column] }}
+              </span>
+            </ng-container>
+            
+            <!-- Priority column - show as badge -->
+            <ng-container *ngSwitchCase="'priority'">
+              <span class="priority-chip" [ngClass]="getPriorityCssClass(row[column])">
+                {{ row[column] }}
+              </span>
+            </ng-container>
+            
+            <!-- Lead name (from joined data) -->
+            <ng-container *ngSwitchCase="'leadName'">
+              {{ row['customerName'] || row['leadName'] || 'Lead #' + row['leadId'] }}
+            </ng-container>
+            
+            <!-- Description/Note columns - truncate long text -->
+            <ng-container *ngSwitchCase="'description'">
+              {{ row[column] ? (row[column].length > 50 ? (row[column] | slice:0:50) + '...' : row[column]) : '' }}
+            </ng-container>
+            <ng-container *ngSwitchCase="'note'">
+              {{ row[column] ? (row[column].length > 50 ? (row[column] | slice:0:50) + '...' : row[column]) : '' }}
+            </ng-container>
+            <ng-container *ngSwitchCase="'discussion'">
+              {{ row[column] ? (row[column].length > 50 ? (row[column] | slice:0:50) + '...' : row[column]) : '' }}
+            </ng-container>
+            <ng-container *ngSwitchCase="'requirement'">
+              {{ row[column] ? (row[column].length > 50 ? (row[column] | slice:0:50) + '...' : row[column]) : '' }}
+            </ng-container>
+            
+            <!-- Default display -->
+            <ng-container *ngSwitchDefault>
+              {{ row[column] }}
+            </ng-container>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions" *ngIf="actions">
+        <th mat-header-cell *matHeaderCellDef class="table-header-cell actions-header">
+          Actions
+        </th>
+        <td mat-cell *matCellDef="let row" class="table-body-cell actions-cell">
+          <button mat-icon-button (click)="onView(row)" class="action-btn view-btn" matTooltip="View">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button (click)="onEdit(row)" class="action-btn edit-btn" matTooltip="Edit">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="onDelete(row)" class="action-btn delete-btn" matTooltip="Delete" color="warn">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Header and Row Definitions -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+    </table>
+  </div>
+
+  <!-- Paginator -->
+  <mat-paginator 
+    [pageSizeOptions]="[5, 10, 25, 100]" 
+    showFirstLastButtons
+    class="premium-paginator">
+  </mat-paginator>
+</div>

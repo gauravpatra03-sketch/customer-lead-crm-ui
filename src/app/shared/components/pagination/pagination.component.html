@@ -1,0 +1,35 @@
+<div class="pagination-container">
+  <div class="pagination-info">
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <mat-form-field appearance="outline" class="page-size-field">
+      <mat-label>Items per page</mat-label>
+      <mat-select [(value)]="pageSize" (selectionChange)="onPageSizeChange($event.value)">
+        <mat-option *ngFor="let size of pageSizeOptions" [value]="size">
+          {{ size }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="pagination-controls">
+    <button mat-icon-button (click)="onFirst()" [disabled]="currentPage === 1">
+      <mat-icon>first_page</mat-icon>
+    </button>
+    <button mat-icon-button (click)="onPrevious()" [disabled]="currentPage === 1">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    
+    <button mat-button *ngFor="let page of pages" 
+            [class.active]="page === currentPage"
+            (click)="onPageChange(page)">
+      {{ page }}
+    </button>
+    
+    <button mat-icon-button (click)="onNext()" [disabled]="currentPage === totalPages">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+    <button mat-icon-button (click)="onLast()" [disabled]="currentPage === totalPages">
+      <mat-icon>last_page</mat-icon>
+    </button>
+  </div>
+</div>

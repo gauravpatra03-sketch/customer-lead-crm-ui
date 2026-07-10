@@ -1,0 +1,55 @@
+<div class="follow-ups-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Follow-ups</h1>
+      <p class="page-subtitle">Track and manage all your customer follow-ups</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button
+              class="add-followup-btn"
+              (click)="openAddDialog()">
+        <mat-icon>add</mat-icon>
+        Add Follow-up
+      </button>
+    </div>
+  </div>
+
+  <!-- Data Table -->
+  <div class="table-wrapper">
+    <app-data-table
+      [data]="followups"
+      [displayedColumns]="displayedColumns"
+      [columnHeaders]="columnHeaders"
+      [filterFields]="filterFields"
+      [actions]="true"
+      title="Follow-ups"
+      (edit)="openEditDialog($event)"
+      (delete)="deleteFollowup($event)">
+    </app-data-table>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="followups.length === 0">
+    <mat-icon class="empty-state-icon">event_repeat</mat-icon>
+    <h3 class="empty-state-title">No follow-ups found</h3>
+    <p class="empty-state-description">
+      Get started by adding your first follow-up to keep track of your customer conversations and next steps.
+    </p>
+    <div class="empty-state-action">
+      <button mat-raised-button class="add-followup-btn" (click)="openAddDialog()">
+        <mat-icon>add</mat-icon>
+        Add Your First Follow-up
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Action Button (Mobile) -->
+  <div class="fab-container">
+    <button mat-fab
+            class="fab-add-btn"
+            matTooltip="Add Follow-up"
+            (click)="openAddDialog()">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+</div>

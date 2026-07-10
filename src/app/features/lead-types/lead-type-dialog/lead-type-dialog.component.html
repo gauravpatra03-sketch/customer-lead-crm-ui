@@ -1,0 +1,35 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Edit Lead Type' : 'Add Lead Type' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="leadTypeForm" class="lead-type-form">
+    <div class="form-section">
+      <div class="section-header">
+        <mat-icon class="section-icon">category</mat-icon>
+        <h3 class="section-title">Lead Type Details</h3>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name</mat-label>
+        <mat-icon matPrefix>badge</mat-icon>
+        <input matInput formControlName="name" placeholder="">
+        <mat-error *ngIf="getErrorMessage('name')">
+          {{ getErrorMessage('name') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <mat-icon matPrefix>description</mat-icon>
+        <textarea matInput formControlName="description" placeholder="" rows="3"></textarea>
+        <mat-error *ngIf="getErrorMessage('description')">
+          {{ getErrorMessage('description') }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="leadTypeForm.invalid">
+    {{ isEditMode ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>

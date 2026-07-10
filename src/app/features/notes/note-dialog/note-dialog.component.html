@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Edit Note' : 'Add Note' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="noteForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Lead</mat-label>
+      <mat-select formControlName="leadId">
+        <mat-option *ngFor="let lead of leads" [value]="lead.id">
+          {{ lead.customerName }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="getErrorMessage('leadId')">
+        {{ getErrorMessage('leadId') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Content</mat-label>
+      <textarea matInput formControlName="note" placeholder="" rows="6"></textarea>
+      <mat-error *ngIf="getErrorMessage('note')">
+        {{ getErrorMessage('note') }}
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="noteForm.invalid">
+    {{ isEditMode ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>

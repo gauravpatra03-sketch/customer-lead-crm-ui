@@ -1,0 +1,42 @@
+<div class="settings-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Settings</h1>
+      <p class="page-subtitle">Manage your application preferences</p>
+    </div>
+  </div>
+
+  <mat-card class="settings-card">
+    <mat-card-header>
+      <mat-card-title class="settings-card-title">
+        <mat-icon class="card-icon">settings</mat-icon>
+        Application Settings
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="settingsForm">
+        <div class="setting-item">
+          <div class="setting-info">
+            <h3>Dark Mode</h3>
+            <p>Enable dark mode for the application</p>
+          </div>
+          <mat-slide-toggle formControlName="darkMode" color="primary"></mat-slide-toggle>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h3>Notifications</h3>
+            <p>Enable push notifications for reminders</p>
+          </div>
+          <mat-slide-toggle formControlName="notifications" color="primary"></mat-slide-toggle>
+        </div>
+      </form>
+    </mat-card-content>
+    <mat-card-actions align="end" class="settings-actions">
+      <button mat-button class="clear-btn" (click)="onClearNotifications()">Clear Notifications</button>
+      <button mat-button class="reset-btn" (click)="onReset()">Reset to Default</button>
+      <button mat-raised-button class="save-btn" (click)="onSave()">Save Settings</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

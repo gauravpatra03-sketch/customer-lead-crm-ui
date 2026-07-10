@@ -1,0 +1,587 @@
+/* ==========================================================
+   SIDEBAR
+   CRM PRO - Premium Soft UI
+   ========================================================== */
+
+:host {
+
+  display: block;
+
+  height: 100%;
+
+}
+
+/* Sidebar */
+
+.sidebar {
+
+  width: 290px !important;
+
+  height: calc(100% - 36px);
+
+  margin: 18px;
+
+  border-radius: 28px;
+
+  border: none !important;
+
+  overflow: hidden;
+
+  background: var(--card);
+
+  box-shadow: var(--shadow);
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+.sidebar-header {
+
+  padding: 28px 24px 20px;
+
+}
+
+.logo-section {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+}
+
+.logo-icon {
+
+  width: 60px;
+
+  height: 60px;
+
+  border-radius: 18px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: var(--primary);
+
+  color: white;
+
+  box-shadow: var(--shadow);
+
+}
+
+.logo-icon mat-icon {
+
+  font-size: 30px;
+
+  width: 30px;
+
+  height: 30px;
+
+}
+
+.sidebar-title {
+
+  font-family: "Poppins", sans-serif;
+
+  font-size: 1.45rem;
+
+  font-weight: 700;
+
+  color: var(--text);
+
+}
+
+/* ==========================================================
+   NAVIGATION
+   ========================================================== */
+
+.sidebar-nav {
+
+  flex: 1;
+
+  min-height: 0;
+
+  padding: 12px 16px 24px;
+
+  overflow-y: auto;
+
+  overflow-x: hidden;
+
+}
+
+/* Hide the physical scrollbar; keep native mouse-wheel scrolling */
+.sidebar-nav {
+
+  scrollbar-width: none;
+
+  -ms-overflow-style: none;
+
+}
+
+.sidebar-nav::-webkit-scrollbar {
+
+  display: none;
+
+  width: 0;
+
+  height: 0;
+
+}
+
+.menu-item {
+
+  display: flex !important;
+
+  align-items: center;
+
+  gap: 16px;
+
+  height: 56px !important;
+
+  border-radius: 18px;
+
+  margin-bottom: 10px;
+
+  cursor: pointer;
+
+  transition: .25s ease;
+
+  color: var(--text-light);
+
+}
+
+.menu-item:hover {
+
+  background: rgba(124,92,255,.08);
+
+  color: var(--primary);
+
+  transform: translateX(6px);
+
+}
+
+.menu-item.active {
+
+  background: var(--primary);
+
+  color: white;
+
+  box-shadow: 0 12px 28px rgba(124,92,255,.25);
+
+}
+
+.menu-item.active mat-icon {
+
+  color: white;
+
+}
+
+.menu-item.active .menu-label {
+
+  color: white;
+
+}
+
+.icon-container {
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 14px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: rgba(124,92,255,.10);
+
+  transition: .25s;
+
+}
+
+.menu-item.active .icon-container {
+
+  background: rgba(255,255,255,.15);
+
+}
+
+.icon-container mat-icon {
+
+  font-size: 22px;
+
+  width: 22px;
+
+  height: 22px;
+
+}
+
+.menu-label {
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+}
+
+/* Our own flex wrapper so the icon sits to the LEFT of the label
+   (horizontal row) regardless of Angular Material's internal DOM. */
+.menu-item-inner {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  width: 100%;
+
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+.sidebar-footer {
+
+  padding: 18px;
+
+  border-top: 1px solid rgba(0,0,0,.05);
+
+}
+
+.user-profile {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  background: var(--surface);
+
+  padding: 14px;
+
+  border-radius: 18px;
+
+  box-shadow: var(--shadow);
+
+}
+
+.user-avatar {
+
+  width: 48px;
+
+  height: 48px;
+
+  border-radius: 50%;
+
+  background: var(--primary);
+
+  color: white;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+
+.user-avatar mat-icon {
+
+  font-size: 24px;
+
+}
+
+.user-info {
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+.user-name {
+
+  font-weight: 700;
+
+  color: var(--text);
+
+}
+
+.user-role {
+
+  font-size: 13px;
+
+  color: var(--text-light);
+
+}
+
+.logout-btn {
+
+  border-radius: 14px;
+
+  transition: .25s;
+
+}
+
+.logout-btn:hover {
+
+  background: rgba(239,68,68,.12);
+
+  color: var(--danger);
+
+}
+
+/* ==========================================================
+   DARK MODE
+   Use :host-context so the rules apply regardless of Angular
+   view encapsulation (the dark-mode class lives on <body>).
+   ========================================================== */
+
+:host-context(.dark-mode) .sidebar,
+:host-context(.dark-theme) .sidebar {
+
+  background: var(--card);
+
+}
+
+:host-context(.dark-mode) .sidebar-title,
+:host-context(.dark-theme) .sidebar-title {
+
+  color: #ffffff;
+
+}
+
+:host-context(.dark-mode) .menu-item,
+:host-context(.dark-theme) .menu-item {
+
+  color: #ffffff;
+
+}
+
+:host-context(.dark-mode) .menu-item mat-icon,
+:host-context(.dark-theme) .menu-item mat-icon {
+
+  color: #ffffff;
+
+}
+
+:host-context(.dark-mode) .menu-item .menu-label,
+:host-context(.dark-theme) .menu-item .menu-label {
+
+  color: #ffffff;
+
+}
+
+/* Keep the icon visible on the dark card background */
+:host-context(.dark-mode) .icon-container,
+:host-context(.dark-theme) .icon-container {
+
+  background: rgba(255,255,255,.12);
+
+}
+
+:host-context(.dark-mode) .menu-item:hover,
+:host-context(.dark-theme) .menu-item:hover {
+
+  color: #ffffff;
+
+  background: rgba(255,255,255,.08);
+
+}
+
+:host-context(.dark-mode) .user-name,
+:host-context(.dark-theme) .user-name {
+
+  color: #ffffff;
+
+}
+
+:host-context(.dark-mode) .sidebar-footer,
+:host-context(.dark-theme) .sidebar-footer {
+
+  border-top-color: rgba(255,255,255,.06);
+
+}
+
+:host-context(.dark-mode) .user-profile,
+:host-context(.dark-theme) .user-profile {
+
+  background: var(--surface);
+
+}
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+/* ==========================================================
+   TABLET VIEW
+   Hide labels but keep icons
+   ========================================================== */
+
+@media (max-width: 1200px) {
+
+  .sidebar {
+
+    width: 82px !important;
+
+  }
+
+  .sidebar-title,
+  .menu-label,
+  .user-info {
+
+    display: none;
+
+  }
+
+  .logo-section {
+
+    justify-content: center;
+
+  }
+
+  .sidebar-header {
+
+    display: flex;
+
+    justify-content: center;
+
+    padding: 24px 0;
+
+  }
+
+  .menu-item {
+
+    justify-content: center;
+
+    padding: 0;
+
+  }
+
+  .menu-item-inner {
+
+    justify-content: center;
+
+    width: auto;
+
+  }
+
+  .icon-container {
+
+    margin: 0;
+
+  }
+
+  .user-profile {
+
+    justify-content: center;
+
+    padding: 12px;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+  }
+
+  .logout-btn {
+
+    margin-top: 2px;
+
+  }
+
+}
+
+/* ==========================================================
+   MOBILE
+   Keep icon-only (no words) with proper spacing
+   ========================================================== */
+
+@media (max-width:768px){
+
+  .sidebar{
+
+    width: 84px !important;
+
+    margin: 18px;
+
+    border-radius: 28px;
+
+  }
+
+  .sidebar-title,
+  .menu-label,
+  .user-info{
+
+    display: none;
+
+  }
+
+  .logo-section {
+
+    justify-content: center;
+
+  }
+
+  .sidebar-header {
+
+    display: flex;
+
+    justify-content: center;
+
+    padding: 24px 0;
+
+  }
+
+  .menu-item {
+
+    justify-content: center;
+
+    padding: 0;
+
+  }
+
+  .icon-container {
+
+    margin: 0;
+
+  }
+
+  .user-profile {
+
+    justify-content: center;
+
+    padding: 12px;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+  }
+
+  .logout-btn {
+
+    margin-top: 2px;
+
+  }
+
+}
+

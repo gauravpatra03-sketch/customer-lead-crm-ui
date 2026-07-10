@@ -1,0 +1,31 @@
+<div class="lead-types-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Lead Types</h1>
+      <p class="page-subtitle">Manage and organize your lead categories</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button
+              class="add-lead-btn"
+              (click)="openAddDialog()">
+        <mat-icon>add</mat-icon>
+        Add Lead Type
+      </button>
+    </div>
+  </div>
+
+  <!-- Data Table -->
+  <div class="table-wrapper">
+    <app-data-table
+      [data]="leadTypes"
+      [displayedColumns]="displayedColumns"
+      [columnHeaders]="columnHeaders"
+      [filterFields]="filterFields"
+      [actions]="true"
+      title="Lead Types"
+      (edit)="openEditDialog($event)"
+      (delete)="deleteLeadType($event)">
+    </app-data-table>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="customer-leads-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Customer Leads</h1>
+      <p class="page-subtitle">Manage and track all your customer leads</p>
+    </div>
+    <div class="header-actions">
+      <button mat-icon-button 
+              class="export-btn" 
+              matTooltip="Export">
+        <mat-icon>download</mat-icon>
+      </button>
+      <button mat-raised-button 
+              class="add-lead-btn" 
+              (click)="addLead()">
+        <mat-icon>add</mat-icon>
+        Add Lead
+      </button>
+    </div>
+  </div>
+
+  <!-- Data Table -->
+  <div class="table-wrapper">
+    <app-data-table
+      [data]="leads"
+      [displayedColumns]="displayedColumns"
+      [columnHeaders]="columnHeaders"
+      [filterFields]="filterFields"
+      [actions]="true"
+      title="All Leads"
+      (edit)="editLead($event)"
+      (delete)="deleteLead($event)"
+      (view)="viewLead($event)">
+    </app-data-table>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="leads.length === 0">
+    <mat-icon class="empty-state-icon">inbox</mat-icon>
+    <h3 class="empty-state-title">No leads found</h3>
+    <p class="empty-state-description">
+      Get started by adding your first customer lead to track and manage your sales pipeline.
+    </p>
+    <div class="empty-state-action">
+      <button mat-raised-button class="add-lead-btn" (click)="addLead()">
+        <mat-icon>add</mat-icon>
+        Add Your First Lead
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="false">
+    <mat-spinner diameter="60" color="primary"></mat-spinner>
+    <p>Loading leads...</p>
+  </div>
+
+  <!-- Floating Action Button (Mobile) -->
+  <div class="fab-container">
+    <button mat-fab 
+            class="fab-add-btn" 
+            matTooltip="Add Lead"
+            (click)="addLead()">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+</div>

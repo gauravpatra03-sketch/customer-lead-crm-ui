@@ -1,0 +1,166 @@
+<div class="login-wrapper">
+  <!-- Left Side - Branding -->
+  <div class="login-branding">
+    <div class="brand-content">
+      <div class="brand-logo">
+        <mat-icon class="logo-icon">business_center</mat-icon>
+      </div>
+      <h1 class="brand-title">CRM Pro</h1>
+      <p class="brand-tagline">Customer Lead Management System</p>
+      <p class="brand-description">Manage leads, track follow-ups, and convert prospects into customers efficiently.</p>
+      
+      <!-- Feature Cards -->
+      <div class="feature-cards">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>people</mat-icon>
+          </div>
+          <div class="feature-content">
+            <h3>Lead Management</h3>
+            <p>Organize and track all your leads</p>
+          </div>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>schedule</mat-icon>
+          </div>
+          <div class="feature-content">
+            <h3>Smart Follow-ups</h3>
+            <p>Never miss an opportunity</p>
+          </div>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>analytics</mat-icon>
+          </div>
+          <div class="feature-content">
+            <h3>Dashboard Analytics</h3>
+            <p>Real-time insights and reports</p>
+          </div>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>security</mat-icon>
+          </div>
+          <div class="feature-content">
+            <h3>Secure JWT Authentication</h3>
+            <p>Enterprise-grade security</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Mockup -->
+      <div class="dashboard-mockup">
+        <div class="mockup-header">
+          <div class="mockup-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+        </div>
+        <div class="mockup-content">
+          <div class="mockup-stats">
+            <div class="mockup-stat-card">
+              <div class="mockup-stat-value">1,234</div>
+              <div class="mockup-stat-label">Total Leads</div>
+            </div>
+            <div class="mockup-stat-card">
+              <div class="mockup-stat-value">89</div>
+              <div class="mockup-stat-label">Today's Follow-ups</div>
+            </div>
+            <div class="mockup-stat-card">
+              <div class="mockup-stat-value">45</div>
+              <div class="mockup-stat-label">New Leads</div>
+            </div>
+          </div>
+          <div class="mockup-chart">
+            <div class="chart-bar" style="height: 60%"></div>
+            <div class="chart-bar" style="height: 80%"></div>
+            <div class="chart-bar" style="height: 45%"></div>
+            <div class="chart-bar" style="height: 90%"></div>
+            <div class="chart-bar" style="height: 70%"></div>
+            <div class="chart-bar" style="height: 85%"></div>
+          </div>
+          <div class="mockup-activity">
+            <div class="activity-item">
+              <div class="activity-icon">
+                <mat-icon>person_add</mat-icon>
+              </div>
+              <div class="activity-text">
+                <div class="activity-title">New lead added</div>
+                <div class="activity-time">2 min ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon">
+                <mat-icon>event</mat-icon>
+              </div>
+              <div class="activity-text">
+                <div class="activity-title">Follow-up scheduled</div>
+                <div class="activity-time">15 min ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side - Login Form -->
+  <div class="login-form-section">
+    <div class="login-card">
+      <div class="login-header">
+        <h2 class="login-title">Welcome Back</h2>
+        <p class="login-subtitle">Sign in to continue managing your customer leads.</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="custom-form-field">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput type="text" formControlName="username" placeholder="Enter your username">
+          <mat-error *ngIf="getErrorMessage('username')">
+            {{ getErrorMessage('username') }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-form-field">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Enter your password">
+          <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()" matTooltip="Toggle password visibility">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="getErrorMessage('password')">
+            {{ getErrorMessage('password') }}
+          </mat-error>
+        </mat-form-field>
+
+        <div class="form-options">
+          <mat-checkbox class="remember-me">Remember me</mat-checkbox>
+          <button mat-button type="button" class="forgot-password">Forgot password?</button>
+        </div>
+
+        <button mat-raised-button 
+                color="primary" 
+                type="submit" 
+                [disabled]="isLoading || loginForm.invalid" 
+                class="login-button">
+          <mat-spinner *ngIf="isLoading" diameter="20" color="accent"></mat-spinner>
+          <span *ngIf="!isLoading">Sign In</span>
+          <span *ngIf="isLoading">Signing In...</span>
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <p class="footer-brand">CRM Pro</p>
+        <p class="footer-version">Version 1.0</p>
+        <p class="footer-tech">Angular • Spring Boot • MySQL</p>
+      </div>
+    </div>
+  </div>
+</div>
+

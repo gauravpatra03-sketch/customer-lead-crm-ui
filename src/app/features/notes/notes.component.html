@@ -1,0 +1,56 @@
+<div class="notes-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Notes</h1>
+      <p class="page-subtitle">Capture important details and insights</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button
+              class="add-note-btn"
+              (click)="openAddDialog()">
+        <mat-icon>add</mat-icon>
+        Add Note
+      </button>
+    </div>
+  </div>
+
+  <!-- Data Table -->
+  <div class="table-wrapper">
+    <app-data-table
+      [data]="notes"
+      [displayedColumns]="displayedColumns"
+      [columnHeaders]="columnHeaders"
+      [filterFields]="filterFields"
+      [actions]="true"
+      title="Notes"
+      (edit)="openEditDialog($event)"
+      (delete)="deleteNote($event)">
+    </app-data-table>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="notes.length === 0">
+    <mat-icon class="empty-state-icon">sticky_note_2</mat-icon>
+    <h3 class="empty-state-title">No notes found</h3>
+    <p class="empty-state-description">
+      Get started by adding your first note to capture important details and insights about your customer conversations.
+    </p>
+    <div class="empty-state-action">
+      <button mat-raised-button class="add-note-btn" (click)="openAddDialog()">
+        <mat-icon>add</mat-icon>
+        Add Your First Note
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Action Button (Mobile) -->
+  <div class="fab-container">
+    <button mat-fab
+            class="fab-add-btn"
+            matTooltip="Add Note"
+            (click)="openAddDialog()">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="main-layout" [class.dark-mode]="isDarkMode">
+  <app-sidebar></app-sidebar>
+  
+  <div class="main-wrapper">
+    <app-toolbar></app-toolbar>
+    
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

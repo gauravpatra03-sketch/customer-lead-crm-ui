@@ -1,0 +1,116 @@
+<div class="reports-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Reports</h1>
+      <p class="page-subtitle">Analyze your leads performance and insights</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button
+              class="export-excel-btn"
+              (click)="exportToExcel()">
+        <mat-icon>description</mat-icon>
+        Export Excel
+      </button>
+      <button mat-raised-button
+              class="export-pdf-btn"
+              (click)="exportToPDF()">
+        <mat-icon>picture_as_pdf</mat-icon>
+        Export PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <mat-card class="summary-card">
+      <mat-card-header>
+        <mat-card-title>Total Leads</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-value">{{ reportData.totalLeads }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-header>
+        <mat-card-title>Converted</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-value">{{ reportData.convertedLeads }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-header>
+        <mat-card-title>Conversion Rate</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-value">{{ reportData.conversionRate }}%</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Charts Grid -->
+  <div class="charts-grid">
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title class="chart-card-title">
+          <mat-icon class="card-icon">pie_chart</mat-icon>
+          Leads by Status
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-placeholder">
+          <div class="chart-data">
+            <div *ngFor="let item of reportData.leadsByStatus" class="chart-bar">
+              <span class="bar-label">{{ item.status }}</span>
+              <div class="bar" [style.width.%]="(item.count / reportData.totalLeads) * 100"></div>
+              <span class="bar-value">{{ item.count }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title class="chart-card-title">
+          <mat-icon class="card-icon">source</mat-icon>
+          Leads by Source
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-placeholder">
+          <div class="chart-data">
+            <div *ngFor="let item of reportData.leadsBySource" class="chart-bar">
+              <span class="bar-label">{{ item.source }}</span>
+              <div class="bar" [style.width.%]="(item.count / reportData.totalLeads) * 100"></div>
+              <span class="bar-value">{{ item.count }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title class="chart-card-title">
+          <mat-icon class="card-icon">category</mat-icon>
+          Leads by Type
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-placeholder">
+          <div class="chart-data">
+            <div *ngFor="let item of reportData.leadsByType" class="chart-bar">
+              <span class="bar-label">{{ item.type }}</span>
+              <div class="bar" [style.width.%]="(item.count / reportData.totalLeads) * 100"></div>
+              <span class="bar-value">{{ item.count }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,1 +1,670 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================
+   CRM PRO - GLOBAL DESIGN SYSTEM
+   Modern Soft UI / Neumorphism
+   ========================================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+/* ==========================================================
+   ROOT VARIABLES
+   ========================================================== */
+
+:root {
+
+  /* Primary */
+  --primary: #7c5cff;
+  --primary-dark: #6548f4;
+
+  /* Accent */
+  --pink: #ec4899;
+  --pink-dark: #d63384;
+
+  /* Status */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+
+  /* Background */
+  --bg: #eef2f8;
+  --surface: #f7f9fc;
+
+  /* Cards */
+  --card: #f4f7fb;
+
+  /* Text */
+  --text: #20243a;
+  --text-light: #6b7280;
+
+  /* Borders */
+  --border: #dbe4f0;
+
+  /* Radius */
+  --radius-xl: 30px;
+  --radius-lg: 22px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  /* Shadows */
+
+  --shadow-light:
+      -8px -8px 16px rgba(255,255,255,.95);
+
+  --shadow-dark:
+       8px 8px 18px rgba(174,190,205,.45);
+
+  --shadow:
+      var(--shadow-light),
+      var(--shadow-dark);
+
+  --shadow-hover:
+      -10px -10px 20px rgba(255,255,255,.95),
+      10px 10px 24px rgba(174,190,205,.55);
+
+  --shadow-inset:
+      inset 5px 5px 12px rgba(174,190,205,.45),
+      inset -5px -5px 12px rgba(255,255,255,.95);
+
+  /* Animation */
+
+  --transition: .25s ease;
+}
+
+
+/* ==========================================================
+   DARK MODE
+   ========================================================== */
+
+.dark-theme{
+
+    --bg:#15171d;
+    --surface:#1d2129;
+    --card:#20242d;
+
+    --text:#ffffff;
+    --text-light:#bfc7d5;
+
+    --border:#303644;
+
+    --shadow-light:
+      -8px -8px 16px rgba(40,44,55,.65);
+
+    --shadow-dark:
+      8px 8px 18px rgba(0,0,0,.55);
+
+    --shadow:
+      var(--shadow-light),
+      var(--shadow-dark);
+
+    --shadow-hover:
+      -10px -10px 20px rgba(40,44,55,.70),
+      10px 10px 24px rgba(0,0,0,.60);
+
+    --shadow-inset:
+      inset 5px 5px 12px rgba(0,0,0,.45),
+      inset -5px -5px 12px rgba(40,44,55,.45);
+
+}
+
+
+/* ==========================================================
+   DARK MODE - SIDEBAR SAFETY NET
+   Global (non-encapsulated) rules so the sidebar icons and
+   labels are always white on the dark background, even when
+   Angular Material's MDC styles try to override them.
+   ========================================================== */
+
+.dark-theme .sidebar .menu-item,
+.dark-mode .sidebar .menu-item,
+.dark-theme .sidebar .menu-label,
+.dark-mode .sidebar .menu-label {
+
+  color: #ffffff !important;
+
+}
+
+.dark-theme .sidebar .menu-item mat-icon,
+.dark-mode .sidebar .menu-item mat-icon {
+
+  color: #ffffff !important;
+
+}
+
+.dark-theme .sidebar .sidebar-title,
+.dark-mode .sidebar .sidebar-title {
+
+  color: #ffffff !important;
+
+}
+
+
+/* Toolbar icons + search icon + dropdown arrow */
+.dark-theme .toolbar .icon-btn mat-icon,
+.dark-mode .toolbar .icon-btn mat-icon,
+.dark-theme .toolbar .search-icon,
+.dark-mode .toolbar .search-icon,
+.dark-theme .toolbar .dropdown-arrow,
+.dark-mode .toolbar .dropdown-arrow {
+
+  color: #ffffff !important;
+
+}
+
+/* ==========================================================
+   DARK MODE - TOOLBAR DROPDOWN MENUS (GLOBAL)
+   These styles apply to mat-menu overlays which are
+   rendered outside the component DOM tree.
+   ========================================================== */
+
+.dark-theme .mat-mdc-menu-panel,
+.dark-mode .mat-mdc-menu-panel {
+  background: #20242d !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset !important;
+}
+
+.dark-theme .mat-mdc-menu-item,
+.dark-mode .mat-mdc-menu-item {
+  color: #ffffff !important;
+}
+
+.dark-theme .mat-mdc-menu-item:hover,
+.dark-mode .mat-mdc-menu-item:hover {
+  background: rgba(124, 92, 252, 0.15) !important;
+}
+
+.dark-theme .mat-mdc-menu-item .mat-icon,
+.dark-mode .mat-mdc-menu-item .mat-icon {
+  color: #ffffff !important;
+}
+
+.dark-theme .mat-mdc-divider,
+.dark-mode .mat-mdc-divider {
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* User dropdown specific */
+.dark-theme .user-dropdown,
+.dark-mode .user-dropdown {
+  background: #20242d !important;
+}
+
+.dark-theme .profile-header,
+.dark-mode .profile-header {
+  background: linear-gradient(135deg, rgba(124, 92, 252, 0.2) 0%, rgba(124, 92, 252, 0.08) 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark-theme .profile-name,
+.dark-mode .profile-name {
+  color: #ffffff !important;
+}
+
+.dark-theme .profile-role,
+.dark-mode .profile-role {
+  color: #7c5cff !important;
+}
+
+.dark-theme .profile-email,
+.dark-mode .profile-email {
+  color: #bfc7d5 !important;
+}
+
+/* Notification dropdown specific */
+.dark-theme .notification-dropdown,
+.dark-mode .notification-dropdown {
+  background: #20242d !important;
+}
+
+.dark-theme .notification-header h3,
+.dark-mode .notification-header h3 {
+  color: #ffffff !important;
+}
+
+.dark-theme .notification-title,
+.dark-mode .notification-title {
+  color: #ffffff !important;
+}
+
+.dark-theme .notification-message,
+.dark-mode .notification-message,
+.dark-theme .notification-time,
+.dark-mode .notification-time {
+  color: #bfc7d5 !important;
+}
+
+.dark-theme .notification-item:hover,
+.dark-mode .notification-item:hover {
+  background: rgba(124, 92, 252, 0.15) !important;
+}
+
+.dark-theme .notification-item.unread,
+.dark-mode .notification-item.unread {
+  background: rgba(124, 92, 252, 0.1) !important;
+  border-left-color: #7c5cff !important;
+}
+
+.dark-theme .no-notifications,
+.dark-mode .no-notifications {
+  color: #bfc7d5 !important;
+}
+
+.dark-theme .no-notifications mat-icon,
+.dark-mode .no-notifications mat-icon {
+  opacity: 0.4 !important;
+  color: #bfc7d5 !important;
+}
+
+.dark-theme .mark-all-read,
+.dark-mode .mark-all-read {
+  color: #7c5cff !important;
+}
+
+.dark-theme .view-all-btn,
+.dark-mode .view-all-btn {
+  color: #7c5cff !important;
+}
+
+.dark-theme .view-all-btn:hover,
+.dark-mode .view-all-btn:hover {
+  background: rgba(124, 92, 252, 0.2) !important;
+}
+
+
+/* Search bar (shared component used on all list pages) */
+.dark-theme .search-field .mat-mdc-text-field-wrapper,
+.dark-mode .search-field .mat-mdc-text-field-wrapper {
+  background: linear-gradient(135deg, rgba(45,50,62,.9) 0%, rgba(35,39,48,.85) 100%) !important;
+}
+
+.dark-theme .search-field input.mat-mdc-input-element,
+.dark-mode .search-field input.mat-mdc-input-element {
+  color: #ffffff !important;
+}
+
+.dark-theme .search-field input.mat-mdc-input-element::placeholder,
+.dark-mode .search-field input.mat-mdc-input-element::placeholder {
+  color: #c2c9d6 !important;
+  opacity: .85;
+}
+
+.dark-theme .search-field .mdc-floating-label,
+.dark-mode .search-field .mdc-floating-label {
+  color: #c2c9d6 !important;
+}
+
+
+/* ==========================================================
+   RESET
+   ========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Inter',sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    transition:.3s;
+
+    overflow-x:hidden;
+}
+
+
+/* ==========================================================
+   TYPOGRAPHY
+   ========================================================== */
+
+h1,h2,h3,h4,h5{
+
+    font-family:'Poppins',sans-serif;
+
+    font-weight:700;
+
+    letter-spacing:.2px;
+
+    color:var(--text);
+
+}
+
+.page-title{
+
+    font-size:2.2rem;
+
+    font-weight:800;
+
+    color:var(--primary);
+
+    letter-spacing:.5px;
+
+    margin-bottom:6px;
+
+}
+
+.page-subtitle{
+
+    color:var(--text-light);
+
+    font-size:15px;
+
+}
+
+
+/* ==========================================================
+   LINKS
+   ========================================================== */
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+
+/* ==========================================================
+   BUTTONS
+   ========================================================== */
+
+button{
+
+    font-family:inherit;
+
+    cursor:pointer;
+
+    border:none;
+
+    outline:none;
+
+}
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    padding:14px 28px;
+
+    border-radius:16px;
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+
+    font-weight:600;
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--shadow-hover);
+
+}
+
+.btn-primary:active{
+
+    box-shadow:var(--shadow-inset);
+
+}
+
+
+/* ==========================================================
+   INPUTS
+   ========================================================== */
+
+input,
+textarea,
+select{
+
+    background:var(--surface);
+
+    border:none;
+
+    outline:none;
+
+    color:var(--text);
+
+    padding:14px 18px;
+
+    border-radius:16px;
+
+    box-shadow:var(--shadow-inset);
+
+    transition:.25s;
+
+    font-size:15px;
+
+}
+
+input:focus,
+textarea:focus{
+
+    box-shadow:
+
+        inset 3px 3px 8px rgba(174,190,205,.35),
+
+        inset -3px -3px 8px rgba(255,255,255,.95),
+
+        0 0 0 3px rgba(124,92,255,.12);
+
+}
+
+
+/* ==========================================================
+   CARD
+   ========================================================== */
+
+.soft-card{
+
+    background:var(--card);
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow);
+
+    padding:24px;
+
+    transition:.25s;
+
+}
+
+.soft-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-hover);
+
+}
+
+
+/* ==========================================================
+   SCROLLBAR
+   ========================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+
+/* ==========================================================
+   MATERIAL FIXES
+   ========================================================== */
+
+.mat-mdc-card{
+
+    border-radius:22px !important;
+
+}
+
+.mat-mdc-form-field{
+
+    width:100%;
+
+}
+
+.mat-icon{
+
+    vertical-align:middle;
+
+}
+
+.mdc-text-field{
+
+    border-radius:16px !important;
+
+}
+
+.mat-mdc-raised-button{
+
+    border-radius:14px !important;
+
+}
+
+
+/* ==========================================================
+   UTILITIES
+   ========================================================== */
+
+.flex{
+
+    display:flex;
+
+}
+
+.flex-center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.space-between{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.grid{
+
+    display:grid;
+
+}
+
+.mt-1{
+
+    margin-top:12px;
+
+}
+
+.mt-2{
+
+    margin-top:20px;
+
+}
+
+.mt-3{
+
+    margin-top:30px;
+
+}
+
+.mb-1{
+
+    margin-bottom:12px;
+
+}
+
+.mb-2{
+
+    margin-bottom:20px;
+
+}
+
+.mb-3{
+
+    margin-bottom:30px;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media(max-width:992px){
+
+    .page-title{
+
+        font-size:1.8rem;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    body{
+
+        font-size:14px;
+
+    }
+
+    .page-title{
+
+        font-size:1.55rem;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .page-title{
+
+        font-size:1.35rem;
+
+    }
+
+}

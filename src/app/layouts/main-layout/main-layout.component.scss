@@ -1,0 +1,213 @@
+/* ==========================================================
+   MAIN LAYOUT
+   CRM PRO - Modern Soft UI
+   ========================================================== */
+
+:host {
+  display: block;
+  height: 100vh;
+}
+
+/* ==========================================================
+   ROOT LAYOUT
+   ========================================================== */
+
+.main-layout {
+
+  display: flex;
+
+  height: 100vh;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background: var(--bg);
+
+  transition: background .3s ease;
+
+}
+
+/* ==========================================================
+   CONTENT WRAPPER
+   ========================================================== */
+
+.main-wrapper {
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  overflow: hidden;
+
+  padding: 22px;
+
+  gap: 22px;
+
+  min-width: 0;
+
+}
+
+/* ==========================================================
+   MAIN CONTENT
+   ========================================================== */
+
+.content-area {
+
+  flex: 1;
+
+  overflow-y: auto;
+
+  overflow-x: hidden;
+
+  background: var(--surface);
+
+  border-radius: 30px;
+
+  box-shadow: var(--shadow);
+
+  padding: 30px;
+
+  transition: .3s ease;
+
+}
+
+/* Scrollbar */
+
+.content-area::-webkit-scrollbar {
+
+  width: 10px;
+
+}
+
+.content-area::-webkit-scrollbar-thumb {
+
+  background: var(--primary);
+
+  border-radius: 20px;
+
+}
+
+.content-area::-webkit-scrollbar-track {
+
+  background: transparent;
+
+}
+
+/* ==========================================================
+   PAGE ANIMATION
+   ========================================================== */
+
+.content-area>* {
+
+  animation: fadeUp .35s ease;
+
+}
+
+@keyframes fadeUp {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(16px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+/* ==========================================================
+   DARK MODE
+   ========================================================== */
+
+.main-layout.dark-mode {
+
+  background: var(--bg);
+
+}
+
+.main-layout.dark-mode .content-area {
+
+  background: var(--surface);
+
+}
+
+/* ==========================================================
+   TABLETS
+   ========================================================== */
+
+@media (max-width:992px) {
+
+  .main-wrapper {
+
+    padding: 18px;
+
+    gap: 18px;
+
+  }
+
+  .content-area {
+
+    padding: 22px;
+
+    border-radius: 24px;
+
+  }
+
+}
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width:768px) {
+
+  .main-wrapper {
+
+    padding: 12px;
+
+    gap: 12px;
+
+  }
+
+  .content-area {
+
+    padding: 18px;
+
+    border-radius: 20px;
+
+  }
+
+}
+
+/* ==========================================================
+   SMALL DEVICES
+   ========================================================== */
+
+@media (max-width:480px) {
+
+  .main-wrapper {
+
+    padding: 8px;
+
+  }
+
+  .content-area {
+
+    padding: 14px;
+
+    border-radius: 18px;
+
+  }
+
+}

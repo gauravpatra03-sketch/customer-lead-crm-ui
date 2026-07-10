@@ -1,0 +1,152 @@
+<div class="lead-details-container" *ngIf="lead">
+  <!-- Page Header -->
+  <div class="page-header">
+    <button mat-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" (click)="editLead()">
+        <mat-icon>edit</mat-icon>
+        Edit
+      </button>
+      <button mat-raised-button color="accent" (click)="openWhatsApp()">
+        <mat-icon>chat</mat-icon>
+        WhatsApp
+      </button>
+      <button mat-raised-button color="warn" (click)="deleteLead()">
+        <mat-icon>delete</mat-icon>
+        Delete
+      </button>
+    </div>
+  </div>
+
+  <!-- Profile Header -->
+  <div class="profile-header">
+    <div class="profile-avatar">
+      {{ lead.customerName.charAt(0).toUpperCase() }}
+    </div>
+    <div class="profile-info">
+      <h1 class="profile-name">{{ lead.customerName }}</h1>
+      <div class="profile-meta">
+        <span class="profile-status" [ngClass]="'status-' + (lead.status || '').toLowerCase()">
+          <mat-icon>circle</mat-icon>
+          {{ lead.status }}
+        </span>
+        <span class="profile-priority" [ngClass]="'priority-' + (lead.priority || '').toLowerCase()">
+          <mat-icon>flag</mat-icon>
+          {{ lead.priority }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details Grid -->
+  <div class="details-grid">
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>Lead Information</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="info-row">
+          <span class="label">Name:</span>
+          <span class="value">{{ lead.customerName }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Email:</span>
+          <span class="value">{{ lead.email }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Mobile:</span>
+          <span class="value">{{ lead.mobile }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.alternateMobile">
+          <span class="label">Alt Mobile:</span>
+          <span class="value">{{ lead.alternateMobile }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.city">
+          <span class="label">City:</span>
+          <span class="value">{{ lead.city }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.address">
+          <span class="label">Address:</span>
+          <span class="value">{{ lead.address }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.leadSource">
+          <span class="label">Source:</span>
+          <span class="value">{{ lead.leadSource }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.leadTypeId">
+          <span class="label">Lead Type:</span>
+          <span class="value">{{ getLeadTypeName(lead.leadTypeId) }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Status:</span>
+          <span class="value status-badge" [ngClass]="'status-' + (lead.status || '').toLowerCase()">{{ lead.status }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Priority:</span>
+          <span class="value">{{ lead.priority }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.requirement">
+          <span class="label">Requirement:</span>
+          <span class="value">{{ lead.requirement }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.visitDate">
+          <span class="label">Visit Date:</span>
+          <span class="value">{{ lead.visitDate | date:'mediumDate' }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.nextFollowUpDate">
+          <span class="label">Next Follow-up:</span>
+          <span class="value">{{ lead.nextFollowUpDate | date:'mediumDate' }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.assignedExecutive">
+          <span class="label">Assigned To:</span>
+          <span class="value">{{ lead.assignedExecutive }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.discussionDetails">
+          <span class="label">Discussion:</span>
+          <span class="value">{{ lead.discussionDetails }}</span>
+        </div>
+        <div class="info-row" *ngIf="lead.createdDate">
+          <span class="label">Created Date:</span>
+          <span class="value">{{ lead.createdDate | date:'medium' }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="timeline-card">
+      <mat-card-header>
+        <mat-card-title>Follow-up Timeline</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="timeline" *ngIf="followups.length > 0">
+          <div class="timeline-item" *ngFor="let followup of followups">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">{{ followup.nextFollowUpDate || followup.createdDate | date:'mediumDate' }}</div>
+              <div class="timeline-title">{{ followup.discussion }}</div>
+              <div class="timeline-notes">{{ followup.status }}</div>
+            </div>
+          </div>
+        </div>
+        <p *ngIf="followups.length === 0">No follow-ups recorded</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="notes-card">
+      <mat-card-header>
+        <mat-card-title>Notes</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="notes-list" *ngIf="notes.length > 0">
+          <div class="note-item" *ngFor="let note of notes">
+            <div class="note-date">{{ note.createdDate | date:'mediumDate' }}</div>
+            <div class="note-content">{{ note.note }}</div>
+          </div>
+        </div>
+        <p *ngIf="notes.length === 0">No notes recorded</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

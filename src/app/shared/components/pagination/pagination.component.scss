@@ -1,0 +1,117 @@
+// Pagination styles - Modern Soft UI
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-5);
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+  background: var(--card-background);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
+}
+
+.pagination-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  
+  .info-text {
+    font-weight: var(--font-weight-medium);
+  }
+  
+  .page-size-field {
+    width: 100px;
+    
+    ::ng-deep .mat-form-field {
+      .mat-form-field-wrapper {
+        padding-bottom: 0 !important;
+      }
+    }
+  }
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.pagination-controls button {
+  min-width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-fast);
+  
+  &:hover:not(:disabled) {
+    background: var(--hover-background);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+  }
+  
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  &.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.pagination-ellipsis {
+  padding: 0 var(--spacing-2);
+  color: var(--text-disabled);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 768px) {
+  .pagination-container {
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-4);
+    border-radius: var(--radius-xl);
+  }
+  
+  .pagination-info {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .pagination-controls {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .pagination-controls button {
+    min-width: 36px;
+    height: 36px;
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination-container {
+    padding: var(--spacing-3);
+    border-radius: var(--radius-lg);
+  }
+  
+  .pagination-controls button {
+    min-width: 32px;
+    height: 32px;
+  }
+}

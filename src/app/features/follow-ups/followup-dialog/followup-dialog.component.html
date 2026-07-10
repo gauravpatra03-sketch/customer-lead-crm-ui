@@ -1,0 +1,58 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Edit Follow-up' : 'Add Follow-up' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="followupForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Lead</mat-label>
+      <mat-select formControlName="leadId">
+        <mat-option *ngFor="let lead of leads" [value]="lead.id">
+          {{ lead.customerName }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="getErrorMessage('leadId')">
+        {{ getErrorMessage('leadId') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Discussion</mat-label>
+      <textarea matInput formControlName="discussion" placeholder="" rows="4"></textarea>
+      <mat-error *ngIf="getErrorMessage('discussion')">
+        {{ getErrorMessage('discussion') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Next Follow-up Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="nextFollowUpDate">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="getErrorMessage('nextFollowUpDate')">
+        {{ getErrorMessage('nextFollowUpDate') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        <mat-option value="NEW">New</mat-option>
+        <mat-option value="CONTACTED">Contacted</mat-option>
+        <mat-option value="INTERESTED">Interested</mat-option>
+        <mat-option value="FOLLOW_UP">Follow Up</mat-option>
+        <mat-option value="VISIT_SCHEDULED">Visit Scheduled</mat-option>
+        <mat-option value="NEGOTIATION">Negotiation</mat-option>
+        <mat-option value="CLOSED_WON">Closed Won</mat-option>
+        <mat-option value="CLOSED_LOST">Closed Lost</mat-option>
+        <mat-option value="NOT_INTERESTED">Not Interested</mat-option>
+      </mat-select>
+      <mat-error *ngIf="getErrorMessage('status')">
+        {{ getErrorMessage('status') }}
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="followupForm.invalid">
+    {{ isEditMode ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>
