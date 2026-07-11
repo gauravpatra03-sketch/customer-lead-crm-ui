@@ -28,6 +28,21 @@
   animation: scaleIn 0.25s ease-out;
   text-align: center;
   transition: all var(--transition);
+
+  /* Force light/normal mode regardless of the global dark-mode toggle.
+     The panel is appended to <body>, which carries the global
+     .dark-theme class, so we re-pin the light CSS variables here to
+     override the inherited dark values for every descendant. */
+  --card: #f4f7fb;
+  --border: #dbe4f0;
+  --text: #20243a;
+  --text-light: #6b7280;
+  --surface: #f7f9fc;
+  --primary: #7c5cff;
+  --danger: #ef4444;
+  --shadow: var(--shadow-light), var(--shadow-dark);
+  --shadow-hover: -10px -10px 20px rgba(255,255,255,.95), 10px 10px 24px rgba(174,190,205,.55);
+  --shadow-inset: inset 5px 5px 12px rgba(174,190,205,.45), inset -5px -5px 12px rgba(255,255,255,.95);
 }
 
 .confirm-icon {
@@ -38,10 +53,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  
+
   &.danger {
     background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05));
-    
+
     .mat-icon {
       color: var(--danger);
       font-size: 40px;
@@ -71,7 +86,7 @@
   display: flex;
   gap: 12px;
   justify-content: center;
-  
+
   button {
     min-width: 120px;
     height: 44px;
@@ -80,38 +95,38 @@
     font-size: 15px;
     transition: all var(--transition);
     font-family: 'Inter', sans-serif;
-    
+
     &.cancel-btn {
       background: transparent;
       color: var(--text-light);
       border: 1px solid var(--border);
       box-shadow: none;
-      
+
       &:hover {
         background: var(--card);
         color: var(--text);
         box-shadow: var(--shadow);
         transform: translateY(-2px);
       }
-      
+
       &:active {
         box-shadow: var(--shadow-inset);
         transform: translateY(0);
       }
     }
-    
+
     &.confirm-btn {
       &.danger-btn {
         background: linear-gradient(135deg, var(--danger), #dc2626);
         color: white;
         border: none;
         box-shadow: var(--shadow);
-        
+
         &:hover {
           box-shadow: var(--shadow-hover);
           transform: translateY(-2px);
         }
-        
+
         &:active {
           box-shadow: var(--shadow-inset);
           transform: translateY(0);
@@ -147,30 +162,30 @@
   .confirm-overlay {
     padding: 16px;
   }
-  
+
   .confirm-panel {
     padding: 32px;
     border-radius: var(--radius-2xl);
   }
-  
+
   .confirm-icon {
     width: 64px;
     height: 64px;
-    
+
     .mat-icon {
       font-size: 32px;
       width: 32px;
       height: 32px;
     }
   }
-  
+
   .confirm-title {
     font-size: 1.25rem;
   }
-  
+
   .confirm-actions {
     flex-direction: column;
-    
+
     button {
       width: 100%;
     }
@@ -182,64 +197,23 @@
     padding: 24px;
     border-radius: var(--radius-xl);
   }
-  
+
   .confirm-icon {
     width: 56px;
     height: 56px;
-    
+
     .mat-icon {
       font-size: 28px;
       width: 28px;
       height: 28px;
     }
   }
-  
+
   .confirm-title {
     font-size: 1.125rem;
   }
-  
+
   .confirm-message {
     font-size: 14px;
-  }
-}
-
-/* ==========================================================
-   DARK MODE SUPPORT
-   Preserve neumorphic shadows for delete/confirm button
-   ========================================================== */
-
-.dark-theme {
-  .confirm-overlay {
-    background: rgba(0, 0, 0, 0.7);
-  }
-  
-  .confirm-panel {
-    border-color: var(--border);
-  }
-  
-  .confirm-actions {
-    button {
-      &.cancel-btn {
-        &:hover {
-          background: var(--surface);
-        }
-      }
-      
-      &.confirm-btn {
-        &.danger-btn {
-          box-shadow: var(--shadow);
-          
-          &:hover {
-            box-shadow: var(--shadow-hover);
-            transform: translateY(-2px);
-          }
-          
-          &:active {
-            box-shadow: var(--shadow-inset);
-            transform: translateY(0);
-          }
-        }
-      }
-    }
   }
 }
