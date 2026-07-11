@@ -24,8 +24,8 @@
               <div class="reminder-title">{{ reminder.title }}</div>
               <div class="reminder-lead">{{ reminder.leadName }}</div>
               <div class="reminder-time">
-                <span *ngIf="reminder.date">{{ reminder.date | date:'mediumDate' }}</span>
-                <span *ngIf="!reminder.date">No date set</span>
+                <span *ngIf="reminder.nextFollowUpDate">{{ reminder.nextFollowUpDate | date:'mediumDate' }}</span>
+                <span *ngIf="!reminder.nextFollowUpDate">No date set</span>
               </div>
             </div>
             <button mat-icon-button class="complete-btn" (click)="markAsComplete(reminder)">
@@ -77,8 +77,8 @@
               <div class="reminder-title">{{ reminder.title }}</div>
               <div class="reminder-lead">{{ reminder.leadName }}</div>
               <div class="reminder-time">
-                <span *ngIf="reminder.date">{{ reminder.date | date:'mediumDate' }}</span>
-                <span *ngIf="!reminder.date">No date set</span>
+                <span *ngIf="reminder.nextFollowUpDate">{{ reminder.nextFollowUpDate | date:'mediumDate' }}</span>
+                <span *ngIf="!reminder.nextFollowUpDate">No date set</span>
               </div>
             </div>
           </div>

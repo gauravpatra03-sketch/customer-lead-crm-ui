@@ -152,6 +152,71 @@ export class CustomerLeadsComponent implements OnInit {
     this.router.navigate(['/customer-leads/details', lead.id]);
   }
 
+  exportLeads(): void {
+    if (this.leads.length === 0) {
+      this.snackbarService.showWarning('No leads to export');
+      return;
+    }
+
+    const headers = [
+      'Name',
+      'Mobile',
+      'Alternate Mobile',
+      'Email',
+      'City',
+      'Address',
+      'Requirement',
+      'Lead Source',
+      'Assigned Executive',
+      'Discussion Details',
+      'Status',
+      'Priority',
+      'Created Date'
+    ];
+
+    const csvRows = [headers.join(',')];
+
+    for (const lead of this.leads) {
+      const values = [
+        this.escapeCsv(lead.customerName || ''),
+        this.escapeCsv(lead.mobile || ''),
+        this.escapeCsv(lead.alternateMobile || ''),
+        this.escapeCsv(lead.email || ''),
+        this.escapeCsv(lead.city || ''),
+        this.escapeCsv(lead.address || ''),
+        this.escapeCsv(lead.requirement || ''),
+        this.escapeCsv(lead.leadSource || ''),
+        this.escapeCsv(lead.assignedExecutive || ''),
+        this.escapeCsv(lead.discussionDetails || ''),
+        this.escapeCsv(lead.status || ''),
+        this.escapeCsv(lead.priority || ''),
+        this.escapeCsv(lead.createdDate || '')
+      ];
+      csvRows.push(values.join(','));
+    }
+
+    const csvString = csvRows.join('\n');
+    const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    const date = new Date().toISOString().split('T')[0];
+    link.setAttribute('download', `customer-leads-${date}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    this.snackbarService.showSuccess(`Exported ${this.leads.length} leads successfully`);
+  }
+
+  private escapeCsv(value: string): string {
+    if (value.includes(',') || value.includes('"') || value.includes('\n')) {
+      return `"${value.replace(/"/g, '""')}"`;
+    }
+    return value;
+  }
+
   deleteLead(lead: CustomerLead): void {
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
       width: '400px',

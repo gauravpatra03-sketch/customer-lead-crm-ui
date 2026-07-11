@@ -26,17 +26,8 @@
   </mat-nav-list>
 
   <div class="sidebar-footer">
-    <div class="user-profile">
-      <div class="user-avatar">
-        <mat-icon>person</mat-icon>
-      </div>
-      <div class="user-info">
-        <span class="user-name">{{ currentUser.username }}</span>
-        <span class="user-role">{{ currentUser.role }}</span>
-      </div>
-      <button mat-icon-button class="logout-btn" (click)="logout()" matTooltip="Logout" matTooltipPosition="right">
-        <mat-icon>logout</mat-icon>
-      </button>
-    </div>
+    <button mat-icon-button class="logout-btn" (click)="logout()" matTooltip="Logout" matTooltipPosition="right">
+      <mat-icon>logout</mat-icon>
+    </button>
   </div>
 </aside>

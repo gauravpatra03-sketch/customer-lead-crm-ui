@@ -1,8 +1,8 @@
 {
   "name": "Customer Lead CRM",
   "short_name": "CRM",
-  "theme_color": "#1976d2",
-  "background_color": "#ffffff",
+  "theme_color": "#7c5cfc",
+  "background_color": "#0f0c29",
   "display": "standalone",
   "scope": "/",
   "start_url": "/",

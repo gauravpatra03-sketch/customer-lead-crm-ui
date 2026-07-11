@@ -7,7 +7,7 @@ export interface Reminder {
   leadId: number;
   leadName: string;
   title: string;
-  date: string;
+  nextFollowUpDate: string;
   time: string;
   status: string;
 }

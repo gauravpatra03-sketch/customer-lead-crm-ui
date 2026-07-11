@@ -64,6 +64,8 @@
               "outputHashing": "all"
             },
             "development": {
+              "serviceWorker": true,
+              "ngswConfigPath": "src/ngsw-config.json",
               "buildOptimizer": false,
               "optimization": false,
               "vendorChunk": true,

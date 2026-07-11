@@ -5,9 +5,10 @@
 .search-bar-container {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   width: 100%;
   padding: 4px;
+  flex-wrap: wrap;
 }
 
 /* ==========================================================

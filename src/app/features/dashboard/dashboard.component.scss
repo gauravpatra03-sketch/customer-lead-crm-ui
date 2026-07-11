@@ -576,6 +576,7 @@
 
 .recent-item-action {
   flex-shrink: 0;
+  max-width: 120px;
 }
 
 .status-badge,
@@ -588,6 +589,10 @@
   text-transform: uppercase;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .status-new {
@@ -1064,31 +1069,54 @@
 
   .section-card {
     mat-card-header {
-      padding: 16px 16px 0;
+      padding: 12px 12px 0;
     }
 
     mat-card-content {
-      padding: 16px !important;
+      padding: 12px !important;
     }
   }
 
   .recent-item {
-    padding: 12px;
-    gap: 12px;
+    padding: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .recent-item-icon {
+    width: 36px;
+    height: 36px;
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .recent-item-content {
+    flex: 1 1 calc(100% - 60px);
+    min-width: 0;
+  }
+
+  .recent-item-action {
+    flex: 0 0 auto;
+    max-width: none;
   }
 
   .recent-item-title {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .recent-item-subtitle {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .status-badge,
   .priority-badge {
-    padding: 6px 12px;
-    font-size: 11px;
+    padding: 3px 8px;
+    font-size: 9px;
+    letter-spacing: 0.1px;
   }
 }
 

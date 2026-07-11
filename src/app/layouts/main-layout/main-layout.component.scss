@@ -72,27 +72,15 @@
 
   transition: .3s ease;
 
+  /* Hide physical scrollbar but keep scroll functionality */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
 }
 
-/* Scrollbar */
-
+/* Hide scrollbar for Chrome, Safari, Opera */
 .content-area::-webkit-scrollbar {
 
-  width: 10px;
-
-}
-
-.content-area::-webkit-scrollbar-thumb {
-
-  background: var(--primary);
-
-  border-radius: 20px;
-
-}
-
-.content-area::-webkit-scrollbar-track {
-
-  background: transparent;
+  display: none;
 
 }
 
