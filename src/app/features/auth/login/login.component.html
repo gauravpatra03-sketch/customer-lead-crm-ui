@@ -121,7 +121,7 @@
         <mat-form-field appearance="outline" class="custom-form-field">
           <mat-label>Username</mat-label>
           <mat-icon matPrefix>person</mat-icon>
-          <input matInput type="text" formControlName="username" placeholder="Enter your username">
+          <input matInput type="text" formControlName="username">
           <mat-error *ngIf="getErrorMessage('username')">
             {{ getErrorMessage('username') }}
           </mat-error>
@@ -130,7 +130,7 @@
         <mat-form-field appearance="outline" class="custom-form-field">
           <mat-label>Password</mat-label>
           <mat-icon matPrefix>lock</mat-icon>
-          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Enter your password">
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
           <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()" matTooltip="Toggle password visibility">
             <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
